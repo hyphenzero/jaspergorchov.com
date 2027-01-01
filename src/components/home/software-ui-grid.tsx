@@ -1,3 +1,8 @@
+import { IpadBezelSvg, IphoneBezelSvg } from '@/components/home/device-bezels'
+import { WebsitesBrowserEditor } from '@/components/home/websites-browser-editor'
+import { Logo } from '@/components/logo'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/tooltip'
+import { getHighlighter } from '@/lib/shiki'
 import {
   CheckCircleIcon,
   ChevronLeftIcon,
@@ -8,19 +13,12 @@ import {
   SparklesIcon,
   Squares2X2Icon,
 } from '@heroicons/react/16/solid'
-import { IpadBezelSvg, IphoneBezelSvg } from '@/components/home/device-bezels'
-import { Logo } from '@/components/logo'
-import { WebsitesBrowserEditor } from '@/components/home/websites-browser-editor'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/tooltip'
-import { getHighlighter } from '@/lib/shiki'
 import { RustDark, RustLight, TypeScript } from '@ridemountainpig/svgl-react'
 import { clsx } from 'clsx'
-import Image from 'next/image'
 import type { ReactNode, SVGProps } from 'react'
 
 function RustIcon(props: SVGProps<SVGSVGElement>) {
   const { className, ...rest } = props
-  const dark = typeof className === 'string' && className.includes('dark')
   const Light = RustLight as unknown as (p: Record<string, unknown>) => React.ReactNode
   const Dark = RustDark as unknown as (p: Record<string, unknown>) => React.ReactNode
   // Render both and let CSS dark-mode toggle them — svgl ships them as
@@ -183,7 +181,11 @@ function TechnologyIcons({ items }: { items: Tool[] }) {
   )
 }
 
-const DESKTOP_SIDEBAR: { label: string; icon: 'back' | 'search' | 'overview' | 'tasks' | 'docs' | 'agent'; active?: boolean }[] = [
+const DESKTOP_SIDEBAR: {
+  label: string
+  icon: 'back' | 'search' | 'overview' | 'tasks' | 'docs' | 'agent'
+  active?: boolean
+}[] = [
   { label: 'Projects', icon: 'back' },
   { label: 'Search', icon: 'search' },
   { label: 'Overview', icon: 'overview', active: true },
@@ -204,8 +206,8 @@ function DesktopMockup() {
         </div>
         <span className="ml-6 shrink-0 text-xs font-medium text-zinc-700 dark:text-zinc-200">hyphenzero</span>
         <ChevronUpDownIcon className="ml-1.5 size-3 shrink-0 text-zinc-400" />
-        <span className="shrink-0 ml-2 text-xs text-zinc-300 dark:text-zinc-600">/</span>
-        <span className="truncate ml-3 text-xs font-medium text-zinc-700 dark:text-zinc-200">Relay</span>
+        <span className="ml-2 shrink-0 text-xs text-zinc-300 dark:text-zinc-600">/</span>
+        <span className="ml-3 truncate text-xs font-medium text-zinc-700 dark:text-zinc-200">Relay</span>
         <ChevronUpDownIcon className="ml-1.5 size-3 shrink-0 text-zinc-400" />
       </div>
       <div className="flex min-h-0 flex-1">
@@ -219,16 +221,32 @@ function DesktopMockup() {
                   item.active ? 'bg-zinc-950/5 dark:bg-white/10' : ''
                 }`}
               >
-                {item.icon === 'back' && <ChevronLeftIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />}
-                {item.icon === 'search' && <MagnifyingGlassIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />}
-                {item.icon === 'overview' && <Squares2X2Icon className="size-3.5 shrink-0 text-zinc-700 dark:text-zinc-100" />}
-                {item.icon === 'tasks' && <CheckCircleIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />}
-                {item.icon === 'docs' && <PencilSquareIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />}
-                {item.icon === 'agent' && <SparklesIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />}
-                <span className={`flex-1 truncate text-xs ${item.active ? 'font-medium text-zinc-900 dark:text-white' : 'text-zinc-600 dark:text-zinc-300'}`}>
+                {item.icon === 'back' && (
+                  <ChevronLeftIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+                )}
+                {item.icon === 'search' && (
+                  <MagnifyingGlassIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+                )}
+                {item.icon === 'overview' && (
+                  <Squares2X2Icon className="size-3.5 shrink-0 text-zinc-700 dark:text-zinc-100" />
+                )}
+                {item.icon === 'tasks' && (
+                  <CheckCircleIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+                )}
+                {item.icon === 'docs' && (
+                  <PencilSquareIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+                )}
+                {item.icon === 'agent' && (
+                  <SparklesIcon className="size-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+                )}
+                <span
+                  className={`flex-1 truncate text-xs ${item.active ? 'font-medium text-zinc-900 dark:text-white' : 'text-zinc-600 dark:text-zinc-300'}`}
+                >
                   {item.label}
                 </span>
-                {item.icon === 'search' && <span className="shrink-0 text-[10px] text-zinc-400 dark:text-zinc-600">⌘K</span>}
+                {item.icon === 'search' && (
+                  <span className="shrink-0 text-[10px] text-zinc-400 dark:text-zinc-600">⌘K</span>
+                )}
               </div>
             ))}
           </nav>
@@ -238,7 +256,9 @@ function DesktopMockup() {
           <div className="flex items-center gap-2.5">
             <span className="size-4 shrink-0 rounded-[5px] bg-[#2f7cf6]" />
             <span className="truncate text-xs font-semibold tracking-tight text-zinc-900 dark:text-white">Relay</span>
-            <span className="shrink-0 rounded-full bg-zinc-950/5 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">In Progress</span>
+            <span className="shrink-0 rounded-full bg-zinc-950/5 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">
+              In Progress
+            </span>
           </div>
           <p className="mt-2 truncate text-xs text-zinc-500">Usage-based billing, trials and onboarding</p>
           {/* AI — up to one glanceable line */}
@@ -248,7 +268,7 @@ function DesktopMockup() {
             <span>Retry billing on the 3 flagged trials</span>
           </p>
           {/* Tasks */}
-          <div className="mt-6 divide-y divide-zinc-950/[0.04] dark:divide-white/[0.06]">
+          <div className="mt-6 divide-y divide-zinc-950/4 dark:divide-white/6">
             {[
               { title: 'Fix proration on plan change', meta: 'Billing', done: true },
               { title: 'Backfill trial events', meta: 'Engineering', done: false },
@@ -267,7 +287,7 @@ function DesktopMockup() {
             ))}
           </div>
           {/* Documents */}
-          <div className="mt-6 divide-y divide-zinc-950/[0.04] dark:divide-white/[0.06]">
+          <div className="mt-6 divide-y divide-zinc-950/4 dark:divide-white/6">
             {[
               { title: 'Pricing RFC', meta: 'Spec' },
               { title: 'Onboarding copy v2', meta: 'Draft' },
@@ -384,14 +404,14 @@ function MobileMockup() {
           like an image at a constant % of the card and never clips.
           @container lets both LogoGuideScreens size their logos in cqw
           so they render identically at any viewport size. */}
-      <div className="flex w-[86%] items-end justify-center @container">
+      <div className="@container flex w-[86%] items-end justify-center">
         <div className="relative w-[76%] shrink-0" style={{ aspectRatio: '2640 / 1880' }}>
           <div className="absolute top-[5%] right-[3.2%] bottom-[5%] left-[3.2%] overflow-hidden rounded-[3px] bg-white dark:bg-zinc-900">
             <LogoGuideScreen />
           </div>
           <IpadBezelSvg className="pointer-events-none absolute inset-0 h-full w-full select-none" />
         </div>
-        <div className="relative z-10 -ml-[7%] w-[24%] shrink-0" style={{ aspectRatio: '441 / 906' }}>
+        <div className="relative z-10 ml-[-7%] w-[24%] shrink-0" style={{ aspectRatio: '441 / 906' }}>
           <div className="absolute top-[1.8%] right-[4%] bottom-[1.8%] left-[4%] overflow-hidden rounded-[14px] bg-white dark:bg-zinc-900">
             <LogoGuideScreen />
           </div>
@@ -426,7 +446,7 @@ async function TowerCode() {
   })
   return (
     <div
-      className="font-mono text-xs/6 [&_code]:bg-transparent [&_.shiki]:bg-transparent! [&_.shiki_span]:dark:text-(--shiki-dark)! [&_pre]:bg-transparent! [&_pre]:p-0"
+      className="font-mono text-xs/6 [&_.shiki]:bg-transparent! [&_.shiki_span]:dark:text-(--shiki-dark)! [&_code]:bg-transparent [&_pre]:bg-transparent! [&_pre]:p-0"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )
@@ -441,7 +461,7 @@ function DeveloperToolsMockup() {
           <span className="size-3 rounded-full bg-yellow-400 ring-1 ring-white/10 ring-inset" />
           <span className="size-3 rounded-full bg-green-400 ring-1 ring-white/10 ring-inset" />
         </div>
-        <div className="not-dark:ring-1 not-dark:ring-zinc-950/5 flex min-w-0 items-center gap-2 rounded-lg bg-white/70 px-5 py-1.5 text-xs text-zinc-600 shadow-sm dark:bg-zinc-950/50 dark:text-zinc-300 dark:shadow-none">
+        <div className="flex min-w-0 items-center gap-2 rounded-lg bg-white/70 px-5 py-1.5 text-xs text-zinc-600 shadow-sm not-dark:ring-1 not-dark:ring-zinc-950/5 dark:bg-zinc-950/50 dark:text-zinc-300 dark:shadow-none">
           <span className="hidden truncate sm:inline">tower.config.ts</span>
         </div>
       </div>
@@ -472,11 +492,11 @@ function BentoCard({
   return (
     <div
       className={clsx(
-        'relative rounded-2xl bg-white shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:bg-zinc-900 dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-2xl dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline min-h-130_',
+        'min-h-130_ relative rounded-2xl bg-white shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:bg-zinc-900 dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-2xl dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline',
         className
       )}
     >
-      <div className="inset-0 flex flex-col size-full overflow-hidden rounded-2xl">
+      <div className="inset-0 flex size-full flex-col overflow-hidden rounded-2xl">
         <div className="relative px-5 pt-5 sm:px-6 sm:pt-6">
           <div className="flex flex-wrap items-center gap-3">
             <h3 className="text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-white">{title}</h3>
@@ -503,7 +523,7 @@ export function SoftwareUiGrid() {
           title="Websites"
           tools={tools.websites}
           description={descriptions.websites}
-          className="lg:col-span-7 min-h-95"
+          className="min-h-95 lg:col-span-7"
         >
           <WebsitesBrowserEditor />
         </BentoCard>
@@ -512,7 +532,7 @@ export function SoftwareUiGrid() {
           title="Desktop Apps"
           tools={tools.desktop}
           description={descriptions.desktop}
-          className="lg:col-span-5 min-h-95"
+          className="min-h-95 lg:col-span-5"
         >
           <DesktopMockup />
         </BentoCard>
@@ -521,7 +541,7 @@ export function SoftwareUiGrid() {
           title="Mobile Apps"
           tools={tools.mobile}
           description={descriptions.mobile}
-          className="lg:col-span-6 min-h-85"
+          className="min-h-85 lg:col-span-6"
         >
           <MobileMockup />
         </BentoCard>
@@ -530,7 +550,7 @@ export function SoftwareUiGrid() {
           title="Developer Tools"
           tools={tools.developerTools}
           description={descriptions.developerTools}
-          className="lg:col-span-6 min-h-85"
+          className="min-h-85 lg:col-span-6"
         >
           <DeveloperToolsMockup />
         </BentoCard>

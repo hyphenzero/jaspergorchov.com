@@ -7,11 +7,6 @@ export type SubscribeState = {
   message?: string
 }
 
-const apiKey = process.env.RESEND_API_KEY
-if (!apiKey) throw new Error('RESEND_API_KEY is not set')
-
-const resend = new Resend(apiKey)
-
 const audienceId = process.env.RESEND_AUDIENCE_ID
 
 export async function subscribeToNewsletter(_prevState: SubscribeState, formData: FormData): Promise<SubscribeState> {
@@ -32,13 +27,14 @@ export async function subscribeToNewsletter(_prevState: SubscribeState, formData
     return { status: 'error', message: 'Please enter a valid email address' }
   }
 
-  if (!audienceId) {
-    console.error('RESEND_AUDIENCE_ID is not set')
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey || !audienceId) {
+    console.error('RESEND_API_KEY or RESEND_AUDIENCE_ID is not set')
     return { status: 'error', message: 'Newsletter configuration error. Please try again later.' }
   }
 
   try {
-    const { error: resendError } = await resend.contacts.create({
+    const { error: resendError } = await new Resend(apiKey).contacts.create({
       email,
       audienceId,
     })

@@ -1,7 +1,7 @@
 'use client'
 
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useReducer, useRef, useState } from 'react'
 import { trackEvent } from '@/actions/analytics'
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useReducer, useRef, useState } from 'react'
 import { CommandHistory, deleteLayer, updateLayerProperty } from './commands'
 import type { BrushLayer, EditorAction, EditorState, EllipseLayer, Layer, RectangleLayer } from './types'
 
@@ -36,7 +36,11 @@ function editorReducer(state: EditorState, action: EditorAction): EditorState {
     case 'SET_TOOL':
       // Switching tools clears the selection, except when switching
       // specifically to the select tool, which keeps it.
-      return { ...state, activeTool: action.tool, selectedLayerId: action.tool === 'move' ? state.selectedLayerId : null }
+      return {
+        ...state,
+        activeTool: action.tool,
+        selectedLayerId: action.tool === 'move' ? state.selectedLayerId : null,
+      }
 
     case 'SET_BRUSH_SIZE':
       return { ...state, brushSize: action.size }
@@ -273,66 +277,67 @@ export function EditorProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  const dispatch = useCallback((action: EditorAction) => {
-    const current = stateRef.current
+  const dispatch = useCallback(
+    (action: EditorAction) => {
+      const current = stateRef.current
 
-    // First real mark on the canvas counts as one "use" per page load —
-    // brush strokes and created shapes only, not selection or undo.
-    if (action.type === 'START_BRUSH_STROKE' || action.type === 'START_CREATE') {
-      if (!drawTrackedRef.current) {
-        drawTrackedRef.current = true
-        trackEvent({ event_type: 'canvas_draw', content_type: 'home', source: 'drawing-canvas' }).catch(() => {})
+      // First real mark on the canvas counts as one "use" per page load —
+      // brush strokes and created shapes only, not selection or undo.
+      if (action.type === 'START_BRUSH_STROKE' || action.type === 'START_CREATE') {
+        if (!drawTrackedRef.current) {
+          drawTrackedRef.current = true
+          trackEvent({ event_type: 'canvas_draw', content_type: 'home', source: 'drawing-canvas' }).catch(() => {})
+        }
       }
-    }
 
-    if (action.type === 'UNDO') {
-      const newLayers = history.undo(current.layers)
-      if (newLayers) {
-        baseDispatch({ type: 'SET_LAYERS', layers: newLayers })
+      if (action.type === 'UNDO') {
+        const newLayers = history.undo(current.layers)
+        if (newLayers) {
+          baseDispatch({ type: 'SET_LAYERS', layers: newLayers })
+        }
+        return
       }
-      return
-    }
 
-    if (action.type === 'REDO') {
-      const newLayers = history.redo(current.layers)
-      if (newLayers) {
-        baseDispatch({ type: 'SET_LAYERS', layers: newLayers })
+      if (action.type === 'REDO') {
+        const newLayers = history.redo(current.layers)
+        if (newLayers) {
+          baseDispatch({ type: 'SET_LAYERS', layers: newLayers })
+        }
+        return
       }
-      return
-    }
 
-    if (action.type === 'DELETE_LAYER') {
-      const layer = current.layers.find((l) => l.id === action.id)
-      if (layer) {
-        const index = current.layers.indexOf(layer)
-        history.record(deleteLayer(action.id, index, layer))
+      if (action.type === 'DELETE_LAYER') {
+        const layer = current.layers.find((l) => l.id === action.id)
+        if (layer) {
+          const index = current.layers.indexOf(layer)
+          history.record(deleteLayer(action.id, index, layer))
+        }
+        baseDispatch(action)
+        return
       }
+
+      if (action.type === 'SET_LAYER_PROPERTY') {
+        const layer = current.layers.find((l) => l.id === action.id)
+        if (layer && action.property in layer) {
+          const oldValue = (layer as unknown as Record<string, unknown>)[action.property]
+          history.record(updateLayerProperty(action.id, action.property, oldValue, action.value))
+        }
+        baseDispatch(action)
+        return
+      }
+
+      if (action.type === 'LOAD_DEFAULT_COMPOSITION') {
+        history.reset()
+        baseDispatch(action)
+        return
+      }
+
       baseDispatch(action)
-      return
-    }
-
-    if (action.type === 'SET_LAYER_PROPERTY') {
-      const layer = current.layers.find((l) => l.id === action.id)
-      if (layer && action.property in layer) {
-        const oldValue = (layer as unknown as Record<string, unknown>)[action.property]
-        history.record(updateLayerProperty(action.id, action.property, oldValue, action.value))
-      }
-      baseDispatch(action)
-      return
-    }
-
-    if (action.type === 'LOAD_DEFAULT_COMPOSITION') {
-      history.reset()
-      baseDispatch(action)
-      return
-    }
-
-    baseDispatch(action)
-  }, [history])
-
-  return (
-    <EditorContext.Provider value={{ state, dispatch, history }}>{children}</EditorContext.Provider>
+    },
+    [history]
   )
+
+  return <EditorContext.Provider value={{ state, dispatch, history }}>{children}</EditorContext.Provider>
 }
 
 export function useEditor() {

@@ -53,12 +53,12 @@ export default async function Home() {
         </Button>
       </Container>
 
-      <div className="not-dark:bg-linear-to-b not-dark:via-zinc-100 mt-28">
+      <div className="mt-28 not-dark:bg-linear-to-b not-dark:via-zinc-100">
         <Container className="pt-28">
           <SectionEyebrow color="sky">Software development</SectionEyebrow>
           <SectionDescription>
-            <SectionDescriptionLead>Websites, native apps, and developer tools,</SectionDescriptionLead> built with focus on the
-            details that make them work well and feel right.
+            <SectionDescriptionLead>Websites, native apps, and developer tools,</SectionDescriptionLead> built with
+            focus on the details that make them work well and feel right.
           </SectionDescription>
 
           <div className="mt-12">

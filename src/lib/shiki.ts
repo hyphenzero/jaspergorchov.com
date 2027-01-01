@@ -54,15 +54,3 @@ export function getHighlighter() {
 
   return highlighterPromise
 }
-
-export async function disposeHighlighter() {
-  if (!highlighterPromise) return
-  try {
-    const h = await highlighterPromise
-    if (h && typeof h.dispose === 'function') {
-      h.dispose()
-    }
-  } finally {
-    highlighterPromise = null
-  }
-}

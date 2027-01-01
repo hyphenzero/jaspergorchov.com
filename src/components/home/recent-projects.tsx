@@ -87,8 +87,8 @@ function ProjectCard({
       {img ? (
         <div className="relative aspect-16/10 h-auto overflow-hidden rounded-2xl">
           <ThemeImage
-            priority
-            unoptimized
+            quality={90}
+            sizes="(min-width: 1280px) 1000px, 100vw"
             fill
             src={img}
             darkSrc={imgDark}

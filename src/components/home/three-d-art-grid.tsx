@@ -9,8 +9,8 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { TeapotGeometry } from 'three-stdlib'
 
-import trainStation from '@/app/projects/train-station/render.png'
 import abstractThumb from '@/app/projects/abstract-composition/thumbnail.png'
+import trainStation from '@/app/projects/train-station/render.png'
 
 type Bleed = { right?: boolean; bottom?: boolean }
 
@@ -55,7 +55,13 @@ function ArtBentoCard({
               clipBottom ? 'pb-0' : 'pb-5 sm:pb-6'
             )}
           >
-            <div className={clsx('h-full overflow-hidden rounded-xl', clipRight && '-mr-6 sm:-mr-8', clipBottom && '-mb-6 sm:-mb-8')}>
+            <div
+              className={clsx(
+                'h-full overflow-hidden rounded-xl',
+                clipRight && '-mr-6 sm:-mr-8',
+                clipBottom && '-mb-6 sm:-mb-8'
+              )}
+            >
               {children}
             </div>
           </div>
@@ -327,7 +333,9 @@ function GridFloor({ isDark }: { isDark: boolean }) {
     // Hierarchical grid: major lines (every 4th) = bold, minor lines = thin
     const drawGrid = (alphaMultiplier: number, majorOnly = false) => {
       ctx.lineWidth = 0.8
-      ctx.strokeStyle = isDark ? `rgba(228,228,231,${0.65 * alphaMultiplier})` : `rgba(39,39,42,${0.5 * alphaMultiplier})`
+      ctx.strokeStyle = isDark
+        ? `rgba(228,228,231,${0.65 * alphaMultiplier})`
+        : `rgba(39,39,42,${0.5 * alphaMultiplier})`
       // Major lines every 4th (like cm on a ruler)
       for (let x = 0; x <= cols; x += 4) {
         const px = x * gap
@@ -345,7 +353,9 @@ function GridFloor({ isDark }: { isDark: boolean }) {
       }
       if (!majorOnly) {
         // Minor lines (every 1) - fainter
-        ctx.strokeStyle = isDark ? `rgba(228,228,231,${0.25 * alphaMultiplier})` : `rgba(39,39,42,${0.15 * alphaMultiplier})`
+        ctx.strokeStyle = isDark
+          ? `rgba(228,228,231,${0.25 * alphaMultiplier})`
+          : `rgba(39,39,42,${0.15 * alphaMultiplier})`
         ctx.lineWidth = 0.5
         for (let x = 0; x <= cols; x++) {
           if (x % 4 !== 0) {
@@ -522,9 +532,7 @@ function StaticShapePreview({
           ) : geometry ? (
             <>
               <mesh geometry={geometry} material={mat} rotation={[0.3, 0.5, 0]} />
-              {isToon && (
-                <ToonOutline geometry={geometry} scale={1.07} rotation={[0.3, 0.5, 0]} isDark={isDark} />
-              )}
+              {isToon && <ToonOutline geometry={geometry} scale={1.07} rotation={[0.3, 0.5, 0]} isDark={isDark} />}
             </>
           ) : null}
         </Suspense>
@@ -640,7 +648,12 @@ function ThreeJSLab() {
 
       {/* Center — turntable (full bleed behind sidebars) */}
       <div className="absolute inset-0 overflow-hidden" style={{ background: bg }}>
-        <Canvas camera={{ position: [0, 1.6, 4.95], fov: 32 }} dpr={[1, 2]} shadows gl={{ antialias: true }}>
+        <Canvas
+          camera={{ position: [0, 1.6, 4.95], fov: 32 }}
+          dpr={[1, 2]}
+          shadows="percentage"
+          gl={{ antialias: true }}
+        >
           <color attach="background" args={[bg]} />
           <ambientLight intensity={0.6} />
           <directionalLight
@@ -731,7 +744,7 @@ function ImageBentoCard({
           />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-linear-to-b from-[#202733] to-transparent sm:h-12" />
         </div>
-        <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-zinc-950/5 dark:ring-white/5" />
+        <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-zinc-950/5 ring-inset dark:ring-white/5" />
       </div>
     )
   }
@@ -747,10 +760,12 @@ function ImageBentoCard({
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/55 to-transparent sm:h-28" />
       <div className="relative p-5 sm:p-6">
-        <h3 className="text-[15px] font-semibold tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">{title}</h3>
+        <h3 className="text-[15px] font-semibold tracking-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
+          {title}
+        </h3>
         <p className="mt-1.5 text-sm leading-6 text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.4)]">{description}</p>
       </div>
-      <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-zinc-950/5 dark:ring-white/5" />
+      <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-zinc-950/5 ring-inset dark:ring-white/5" />
     </div>
   )
 }
@@ -777,7 +792,12 @@ export function ThreeDArtGrid() {
         topFade
       />
 
-      <ArtBentoCard title="Three.js" description="Interactive experiences that run in real time in the browser." fullBleed className="lg:col-span-12 min-h-150">
+      <ArtBentoCard
+        title="Three.js"
+        description="Interactive experiences that run in real time in the browser."
+        fullBleed
+        className="min-h-150 lg:col-span-12"
+      >
         <ThreeJSLab />
       </ArtBentoCard>
     </div>

@@ -3,3 +3,10 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+# Patched versions for transitive dependencies whose parents still pin vulnerable ones.
+# Drop each once `pnpm why <package>` shows upstream has caught up.
+overrides:
+  domutils@<4.1.0: ^4.1.0 # react-email, resend
+  postcss-selector-parser@<6.1.6: ^6.1.6 # prettier-plugin-tailwindcss-canonical-classes
+  postcss@<8.5.23: ^8.5.23 # same
+  semver@>=7.0.0 <7.8.6: ^7.8.6 # same

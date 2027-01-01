@@ -1,14 +1,8 @@
 'use client'
 
-import {
-  ArrowUturnLeftIcon,
-  ArrowUturnRightIcon,
-  CursorArrowRaysIcon,
-  PaintBrushIcon,
-  TrashIcon,
-} from '@heroicons/react/16/solid'
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { ArrowUturnLeftIcon, ArrowUturnRightIcon, PaintBrushIcon, TrashIcon } from '@heroicons/react/16/solid'
 import type { ComponentType, SVGProps } from 'react'
+import { useRef, useState, useSyncExternalStore } from 'react'
 import { Button } from '../button'
 import { useEditor } from './store'
 import { TOOL_IDS, type ToolId } from './types'
@@ -62,16 +56,6 @@ function SelectIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-function SelectWidthIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden fill="none" {...props}>
-      <path d="M3 8H13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <path d="M6 5L3 8L6 11" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 5L13 8L10 11" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
 function EraserIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 640 640" aria-hidden fill="currentColor" {...props}>
@@ -79,7 +63,6 @@ function EraserIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
-
 
 const toolIcons: Record<ToolId, Icon> = {
   move: SelectIcon,
@@ -102,8 +85,6 @@ const toolLabels: Record<ToolId, string> = {
 // Tailwind palette, rainbow order: red-500, yellow-500, green-500,
 // blue-500, white, zinc-900.
 const swatches = ['#ef4444', '#eab308', '#22c55e', '#3b82f6', '#ffffff', '#18181b']
-
-
 
 function SizeSlider({
   ariaLabel,
@@ -205,7 +186,7 @@ function ToolOptionsPopover({ tool }: { tool: ToolId }) {
   }
 
   return (
-    <div className="relative mb-3 flex items-center gap-3 rounded-full bg-white h-9 px-2 shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:bg-zinc-900 dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-full dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline">
+    <div className="relative mb-3 flex h-9 items-center gap-3 rounded-full bg-white px-2 shadow-[0px_0px_0px_1px_rgba(9,9,11,0.07),0px_2px_2px_0px_rgba(9,9,11,0.05)] dark:bg-zinc-900 dark:shadow-[0px_0px_0px_1px_rgba(255,255,255,0.1)] dark:before:pointer-events-none dark:before:absolute dark:before:-inset-px dark:before:rounded-full dark:before:shadow-[0px_2px_8px_0px_rgba(0,0,0,0.20),0px_1px_0px_0px_rgba(255,255,255,0.06)_inset] forced-colors:outline">
       {tool === 'eraser' ? (
         <div className="flex items-center gap-1 rounded-full bg-zinc-100 p-1 dark:bg-zinc-800">
           {(['pixels', 'objects'] as const).map((mode) => (
@@ -238,14 +219,14 @@ function ToolOptionsPopover({ tool }: { tool: ToolId }) {
                 type="button"
                 aria-label={`Use ${color}`}
                 title={color}
-              onClick={() => applySwatch(color)}
+                onClick={() => applySwatch(color)}
                 className={`relative size-5 rounded-full ${color === '#18181b' ? 'dark:ring-1 dark:ring-white/30 dark:ring-inset' : ''} ${color === '#ffffff' ? 'not-dark:ring-1 not-dark:ring-zinc-950/25 not-dark:ring-inset' : ''}`}
                 style={{ background: color }}
               >
                 {selected && (
                   <span
                     aria-hidden
-                    className={`pointer-events-none absolute -inset-[3px] rounded-full border ${
+                    className={`pointer-events-none absolute -inset-0.75 rounded-full border ${
                       color === '#18181b'
                         ? 'border-[#18181b] dark:border-white'
                         : color === '#ffffff'

@@ -133,10 +133,10 @@ export async function validateSession(token: string | undefined): Promise<boolea
     const parts = token.split('.')
     if (parts.length !== 3) return false
 
-    const [expiryStr, nonce, sig] = parts
-    const payload = `${expiryStr}.${nonce}`
+    const [issuedAt, nonce, sig] = parts
+    if (!(Date.now() - Number(issuedAt) < COOKIE_MAX_AGE_SECONDS * 1000)) return false
 
-    return hmacVerify(payload, sig, secret)
+    return await hmacVerify(`${issuedAt}.${nonce}`, sig, secret)
   } catch {
     return false
   }

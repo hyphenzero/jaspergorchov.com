@@ -13,8 +13,6 @@ interface Bucket {
   count: number
 }
 
-
-
 function startOfDay(d: Date) {
   const r = new Date(d)
   r.setHours(0, 0, 0, 0)

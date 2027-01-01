@@ -3,14 +3,9 @@
   "mcp": {
     "agentation": {
       "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "agentation-mcp",
-        "server"
-      ],
+      "command": ["npx", "-y", "agentation-mcp", "server"],
       "environment": {},
-      "enabled": true
-    }
-  }
+      "enabled": true,
+    },
+  },
 }

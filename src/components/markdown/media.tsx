@@ -59,8 +59,8 @@ export function Image({
       <div className="not-prose relative h-auto overflow-hidden rounded-xl">
         <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-zinc-950/10 ring-inset dark:ring-white/10" />
         <ThemeImage
-          priority
-          unoptimized
+          quality={90}
+          sizes="(min-width: 1280px) 1024px, 100vw"
           width={1024}
           src={src}
           darkSrc={darkSrc}
@@ -71,24 +71,6 @@ export function Image({
     </div>
   )
 }
-
-// export function Image({ src, className, ...props }: React.ComponentProps<typeof NextImage>) {
-//   return (
-//     <>
-//       <NextImage
-//         data-media
-//         priority
-//         unoptimized
-//         src={src}
-//         className={clsx(
-//           'not-prose relative aspect-auto h-auto w-full overflow-hidden rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:ring-1 after:ring-zinc-950/10 after:z-10 after:ring-inset dark:after:ring-white/10',
-//           className
-//         )}
-//         {...props}
-//       />
-//     </>
-//   )
-// }
 
 export function ImageGrid({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (

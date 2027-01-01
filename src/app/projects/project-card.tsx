@@ -59,8 +59,8 @@ export function ProjectCard({
       <div className="relative aspect-16/10 h-auto w-full overflow-hidden rounded-xl bg-zinc-200 dark:bg-zinc-800">
         {meta.image?.src ? (
           <ThemeImage
-            priority
-            unoptimized
+            quality={90}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
             fill
             src={meta.image.src}
             darkSrc={meta.imageDark?.src}
