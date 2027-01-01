@@ -2,7 +2,13 @@ import type { SVGProps } from 'react'
 
 export function IpadBezelSvg(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 2640 1880" fill="none" aria-hidden {...props} className={`text-zinc-200 dark:text-zinc-950 ${props.className ?? ''}`}>
+    <svg
+      viewBox="0 0 2640 1880"
+      fill="none"
+      aria-hidden
+      {...props}
+      className={`text-zinc-200 dark:text-zinc-950 ${props.className ?? ''}`}
+    >
       <path
         fill="currentColor"
         fillRule="evenodd"
@@ -15,7 +21,14 @@ export function IpadBezelSvg(props: SVGProps<SVGSVGElement>) {
 
 export function IphoneBezelSvg(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 441 906" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden {...props} className={`text-zinc-200 dark:text-zinc-950 ${props.className ?? ''}`}>
+    <svg
+      viewBox="0 0 441 906"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+      {...props}
+      className={`text-zinc-200 dark:text-zinc-950 ${props.className ?? ''}`}
+    >
       <path
         d="M265.5 30C275.441 30 283.5 38.0589 283.5 48C283.5 57.9411 275.441 66 265.5 66H176.5C166.559 66 158.5 57.9411 158.5 48C158.5 38.0589 166.559 30 176.5 30H265.5Z"
         fill="currentColor"

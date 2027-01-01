@@ -306,9 +306,7 @@ function TexturePreview({
         !isSelected && 'hover:ring-2 hover:ring-amber-500/50 hover:ring-offset-2 hover:ring-offset-zinc-900'
       )}
     >
-      {imgSrc && (
-        <Image src={imgSrc} alt={texture.name} fill sizes="96px" className="object-cover" loading="lazy" />
-      )}
+      {imgSrc && <Image src={imgSrc} alt={texture.name} fill sizes="96px" className="object-cover" loading="lazy" />}
       <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_35%,transparent_35%,rgba(0,0,0,0.4)_100%)]" />
       {isSelected && <div className="pointer-events-none absolute inset-0 rounded-full bg-amber-500/10" />}
     </button>

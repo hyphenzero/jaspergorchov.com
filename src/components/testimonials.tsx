@@ -3,8 +3,8 @@
 import * as Headless from '@headlessui/react'
 import { ArrowLongRightIcon } from '@heroicons/react/20/solid'
 import { clsx } from 'clsx'
-import Image from 'next/image'
 import { type HTMLMotionProps, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { Link } from './link'
 

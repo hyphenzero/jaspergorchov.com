@@ -1,6 +1,39 @@
 @import 'tailwindcss';
 @import './typography.css';
 
+/* Self-hosted Inter. 'Inter' is also declared for the canvas editor, which asks for it by name. */
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/inter-ui/variable/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter var';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/inter-ui/variable/InterVariable-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/inter-ui/variable/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../node_modules/inter-ui/variable/InterVariable-Italic.woff2') format('woff2');
+}
+
 @theme {
   --font-sans: Inter var, sans-serif;
   --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

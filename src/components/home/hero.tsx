@@ -153,7 +153,9 @@ export function Hero({ projects = [], imageHeight, focusCenterY }: Props) {
 
   useEffect(() => {
     const check = () =>
-      setIsDark(document.documentElement.classList.contains('dark') || window.matchMedia('(prefers-color-scheme: dark)').matches)
+      setIsDark(
+        document.documentElement.classList.contains('dark') || window.matchMedia('(prefers-color-scheme: dark)').matches
+      )
     check()
     const observer = new MutationObserver(check)
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -471,8 +473,8 @@ export function Hero({ projects = [], imageHeight, focusCenterY }: Props) {
                           src={src}
                           alt={project.meta.title}
                           fill
-                          priority
-                          unoptimized
+                          loading="eager"
+                          quality={90}
                           className="object-cover dark:hidden!"
                           sizes={`${Math.ceil(pos.width)}px`}
                           onLoad={() => {
@@ -484,8 +486,8 @@ export function Hero({ projects = [], imageHeight, focusCenterY }: Props) {
                           src={darkSrc}
                           alt={project.meta.title}
                           fill
-                          priority
-                          unoptimized
+                          loading="eager"
+                          quality={90}
                           className="absolute inset-0 object-cover not-dark:hidden!"
                           sizes={`${Math.ceil(pos.width)}px`}
                           onLoad={() => {
@@ -499,8 +501,8 @@ export function Hero({ projects = [], imageHeight, focusCenterY }: Props) {
                         src={src}
                         alt={project.meta.title}
                         fill
-                        priority
-                        unoptimized
+                        loading="eager"
+                        quality={90}
                         className="object-cover"
                         sizes={`${Math.ceil(pos.width)}px`}
                         onLoad={() => {

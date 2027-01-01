@@ -134,5 +134,3 @@ export function updateLayerProperty(id: string, property: string, oldValue: unkn
     },
   }
 }
-
-

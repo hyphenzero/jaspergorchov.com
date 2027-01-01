@@ -263,7 +263,10 @@ export const moveTool: Tool = {
     if (dragState) {
       const layer = ctx.layers.find((l) => l.id === dragState.layerId)
       if (layer && (layer.x !== dragState.layerStartX || layer.y !== dragState.layerStartY)) {
-        if ((layer.erasures?.length ?? 0) > 0 || (dragState.initialLayers.find((l) => l.id === dragState.layerId)?.erasures?.length ?? 0) > 0) {
+        if (
+          (layer.erasures?.length ?? 0) > 0 ||
+          (dragState.initialLayers.find((l) => l.id === dragState.layerId)?.erasures?.length ?? 0) > 0
+        ) {
           // Erasures moved along (or were detached): snapshot the whole
           // thing so one undo restores position and holes together.
           const final = ctx.layers
@@ -336,7 +339,7 @@ function grabResizeHandle(ctx: ToolContext, toolObj: ToolRuntime, pt: Point): bo
   if (!layer || !layer.visible) return false
   const handle = isOnResizeHandle(layer, pt, 9)
   if (!handle) return false
-  ;toolObj._resizeState = {
+  toolObj._resizeState = {
     layerId: layer.id,
     handle,
     startX: pt.x,
@@ -394,7 +397,7 @@ function moveResizeHandle(ctx: ToolContext, toolObj: ToolRuntime, pt: Point): bo
 
 function endResizeHandle(ctx: ToolContext, toolObj: ToolRuntime) {
   const rs = toolObj._resizeState as ShapeResizeState | undefined
-  ;toolObj._resizeState = null
+  toolObj._resizeState = null
   if (!rs) return
   const layer = ctx.layers.find((l) => l.id === rs.layerId)
   if (!layer) return
@@ -720,8 +723,7 @@ export const eraserTool: Tool = {
   onPointerUp(_event, ctx) {
     setSelectionSuppressed(false)
     const eraseState = (eraserTool as ToolRuntime)._eraseState as
-      | { initial: Layer[]; active: boolean; changed: boolean }
-      | undefined
+      { initial: Layer[]; active: boolean; changed: boolean } | undefined
     if (eraseState?.active && eraseState.changed) {
       const initial = eraseState.initial
       const final = ctx.layers

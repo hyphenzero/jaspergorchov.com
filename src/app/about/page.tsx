@@ -1,3 +1,4 @@
+import { AnimatedSignature } from '@/components/animated-signature'
 import { Container } from '@/components/container'
 import {
   Blender,
@@ -9,13 +10,12 @@ import {
   PnpmLight,
   TailwindCSS,
   TypeScript,
-  Vite,
   VisualStudioCode,
+  Vite,
   ZedLight,
 } from '@ridemountainpig/svgl-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { AnimatedSignature } from '@/components/animated-signature'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -135,7 +135,7 @@ function ToolBadge({ name }: { name: string }) {
   }
 
   return (
-    <span className="inline-flex items-baseline gap-1 whitespace-nowrap align-baseline text-zinc-900 dark:text-zinc-100">
+    <span className="inline-flex items-baseline gap-1 align-baseline whitespace-nowrap text-zinc-900 dark:text-zinc-100">
       <span className="inline-flex size-3.5 shrink-0 translate-y-0.5 items-center justify-center">
         {SvglComponent ? (
           <SvglComponent className="size-3.5" />
@@ -168,16 +168,15 @@ export default function AboutPage() {
 
       <div className="mt-16 max-w-3xl space-y-8 text-[17px]/8 text-pretty text-zinc-600 dark:text-zinc-400">
         <p>
-          I&apos;m Jasper Gorchov, a software developer, design engineer, and 3D artist. I build digital products
-          across the web, desktop, and mobile, and create 3D art and illustrations. My
-          work spans both the technical and visual sides of projects, from interfaces and application architecture to 3D
-          modeling and rendering.
+          I&apos;m Jasper Gorchov, a software developer, design engineer, and 3D artist. I build digital products across
+          the web, desktop, and mobile, and create 3D art and illustrations. My work spans both the technical and visual
+          sides of projects, from interfaces and application architecture to 3D modeling and rendering.
         </p>
 
         <p>
           I work across design and engineering throughout the process, iterating on ideas until both the visual and
-          technical sides feel right. <ToolBadge name="Figma" /> and <ToolBadge name="Tailwind CSS" /> are a big part
-          of my process, especially for refining layout, typography, spacing, and interaction. I build with{' '}
+          technical sides feel right. <ToolBadge name="Figma" /> and <ToolBadge name="Tailwind CSS" /> are a big part of
+          my process, especially for refining layout, typography, spacing, and interaction. I build with{' '}
           <ToolBadge name="TypeScript" />, <ToolBadge name="Next.js" />, <ToolBadge name="Vite" />,{' '}
           <ToolBadge name="Laravel" />, <ToolBadge name="Rust" />, GPUI, and <ToolBadge name="Swift" /> across web,
           desktop, and native applications. I work across the full stack, from interfaces and application architecture
@@ -201,8 +200,8 @@ export default function AboutPage() {
 
         <p>
           I&apos;m interested in the space between design and engineering, where an idea becomes a functional product.
-          Whether I&apos;m building a website, a native application, or an interactive 3D experience, I pay attention
-          to the details throughout.
+          Whether I&apos;m building a website, a native application, or an interactive 3D experience, I pay attention to
+          the details throughout.
         </p>
       </div>
 

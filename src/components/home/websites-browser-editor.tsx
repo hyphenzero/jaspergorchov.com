@@ -1,11 +1,16 @@
 'use client'
 
-import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, Square2StackIcon } from '@heroicons/react/24/outline'
 import { Logo } from '@/components/logo'
 import { Canvas } from '@/components/mini-editor/canvas'
 import { EditorProvider, useEditor } from '@/components/mini-editor/store'
 import { BottomToolbar } from '@/components/mini-editor/toolbar'
-import { useRef, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
+import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, Square2StackIcon } from '@heroicons/react/24/outline'
+import {
+  useRef,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from 'react'
 
 function CanvasKeyboard({ children }: { children: ReactNode }) {
   const { state, dispatch } = useEditor()
@@ -13,14 +18,20 @@ function CanvasKeyboard({ children }: { children: ReactNode }) {
 
   const focusUnlessEditing = (e: ReactMouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement | null
-    if (target && (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable))
+    if (
+      target &&
+      (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable)
+    )
       return
     ref.current?.focus()
   }
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement | null
-    if (target && (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable))
+    if (
+      target &&
+      (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable)
+    )
       return
     if (e.key === 'Backspace' || e.key === 'Delete') {
       if (!state.selectedLayerId) return
@@ -41,7 +52,13 @@ function CanvasKeyboard({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div ref={ref} tabIndex={0} onPointerDown={focusUnlessEditing} onKeyDown={onKeyDown} className="flex-1 px-1 pb-1 outline-none">
+    <div
+      ref={ref}
+      tabIndex={0}
+      onPointerDown={focusUnlessEditing}
+      onKeyDown={onKeyDown}
+      className="flex-1 px-1 pb-1 outline-none"
+    >
       {children}
     </div>
   )
@@ -49,7 +66,7 @@ function CanvasKeyboard({ children }: { children: ReactNode }) {
 
 function BrowserCanvasInner() {
   return (
-    <div className="flex h-full flex-col rounded-xl not-dark:bg-zinc-100_ shadow-lg_ ring-1 ring-zinc-950/10 dark:bg-zinc-950/30_ dark:ring-white/10">
+    <div className="not-dark:bg-zinc-100_ shadow-lg_ dark:bg-zinc-950/30_ flex h-full flex-col rounded-xl ring-1 ring-zinc-950/10 dark:ring-white/10">
       <div className="relative flex items-center gap-3 px-3 py-2.5 sm:px-4">
         {/* Traffic lights */}
         <div className="flex shrink-0 items-center gap-1.5">
@@ -65,7 +82,7 @@ function BrowserCanvasInner() {
         </div>
 
         {/* URL bar */}
-        <div className="absolute not-dark:ring-1 not-dark:ring-zinc-950/5 left-1/2 flex min-w-0 max-w-[55%] -translate-x-1/2 items-center gap-2 rounded-lg bg-white/70 px-5 py-1.5 text-xs text-zinc-600 shadow-sm dark:bg-zinc-950/50 dark:text-zinc-300 dark:shadow-none">
+        <div className="absolute left-1/2 flex max-w-[55%] min-w-0 -translate-x-1/2 items-center gap-2 rounded-lg bg-white/70 px-5 py-1.5 text-xs text-zinc-600 shadow-sm not-dark:ring-1 not-dark:ring-zinc-950/5 dark:bg-zinc-950/50 dark:text-zinc-300 dark:shadow-none">
           <Logo className="h-2.5 w-auto shrink-0 text-zinc-400" />
           <span className="hidden sm:inline">jaspergorchov.com</span>
         </div>

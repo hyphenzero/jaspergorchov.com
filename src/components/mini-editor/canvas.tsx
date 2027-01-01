@@ -269,25 +269,13 @@ function pointsToSmoothPath(points: Point[]): string {
 let measureContext: CanvasRenderingContext2D | null = null
 
 function measureText(fontSize: number, text: string): { width: number; height: number } {
-  if (typeof document === 'undefined') return { width: Math.max(text.length * fontSize * 0.55, 20), height: fontSize * 1.2 }
+  if (typeof document === 'undefined')
+    return { width: Math.max(text.length * fontSize * 0.55, 20), height: fontSize * 1.2 }
   if (!measureContext) measureContext = document.createElement('canvas').getContext('2d')
   if (!measureContext) return { width: Math.max(text.length * fontSize * 0.55, 20), height: fontSize * 1.2 }
   measureContext.font = `600 ${fontSize}px Inter, system-ui, sans-serif`
   const width = measureContext.measureText(text || ' ').width + 4
   return { width: Math.max(width, 20), height: fontSize * 1.2 }
-}
-
-function brushBounds(points: Point[], strokeWidth: number) {
-  const xs = points.map((p) => p.x)
-  const ys = points.map((p) => p.y)
-  const minX = Math.min(...xs)
-  const minY = Math.min(...ys)
-  return {
-    x: minX - strokeWidth,
-    y: minY - strokeWidth,
-    width: Math.max(...xs) - minX + strokeWidth * 2,
-    height: Math.max(...ys) - minY + strokeWidth * 2,
-  }
 }
 
 function createDefaultDoodles(): Layer[] {
@@ -325,7 +313,7 @@ function SelectionHandles({
           key={handle}
           type="button"
           aria-label={`Resize from ${handle.replace('-', ' ')}`}
-          className="pointer-events-auto absolute size-[9px] border border-sky-500 bg-white dark:border-sky-400"
+          className="pointer-events-auto absolute size-2.25 border border-sky-500 bg-white dark:border-sky-400"
           style={getHandlePosition(handle, layer.width, layer.height)}
           onPointerDown={(event) => {
             event.stopPropagation()
@@ -665,7 +653,7 @@ export function Canvas() {
               const pt = ctx.getCanvasPoint(event.clientX, event.clientY)
               if (!pt) return
               const tool = getToolForId(state.activeTool) as ToolRuntime
-              ;tool._resizeState = {
+              tool._resizeState = {
                 layerId: selectedLayer.id,
                 handle,
                 startX: pt.x,

@@ -20,39 +20,21 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const post = await getBlogPostBySlug((await props.params).slug)
+  const { slug } = await props.params
+  const post = await getBlogPostBySlug(slug)
 
   if (!post) {
     return notFound()
   }
 
+  const { title, lead: description, image } = post.meta
+  const images = image ? [{ url: image.src }] : undefined
+
   return {
-    metadataBase: new URL('https://tailwindcss.com'),
-    title: post.meta.title,
-    description: post.meta.lead,
-    openGraph: {
-      title: post.meta.title,
-      description: post.meta.lead,
-      type: 'article',
-      url: `/blog/${(await props.params).slug}`,
-      images: [
-        {
-          url: post.meta.image ? post.meta.image.src : `/api/og?path=/blog/${(await props.params).slug}`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.meta.title,
-      description: post.meta.lead,
-      images: [
-        {
-          url: post.meta.image ? post.meta.image.src : `/api/og?path=/blog/${(await props.params).slug}`,
-        },
-      ],
-      site: '@tailwindcss',
-      creator: '@tailwindcss',
-    },
+    title,
+    description,
+    openGraph: { title, description, type: 'article', url: `/blog/${slug}`, images },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title, description, images },
   }
 }
 
@@ -126,8 +108,11 @@ export default async function ArticlePage(props: Props) {
                 }
               >
                 <ThemeImage
-                  priority
-                  unoptimized
+                  // A lazy image that's hidden by the theme is never fetched, so only load eagerly with one variant
+                  loading={post.meta.imageDark ? 'lazy' : 'eager'}
+                  fetchPriority="high"
+                  quality={90}
+                  sizes="(min-width: 1280px) 1232px, 100vw"
                   fill
                   src={post.meta.image.src}
                   darkSrc={post.meta.imageDark?.src}
